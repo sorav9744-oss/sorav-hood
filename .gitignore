@@ -30,7 +30,7 @@ manifests/
 !registry.sqlite
 .history/
 
-footage/
+/footage/
 reports/
 music_stems/
 
