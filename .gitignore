@@ -6,7 +6,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 assets/letters/_raw/
-assets/emoji/noto/
 assets/stock/
 .cache/*
 !.cache/[0-9a-f]*/
@@ -22,7 +21,6 @@ assets/backgrounds/
 assets/kids/
 assets/models/
 assets/stock/
-assets/emoji/
 reference/
 manifests/
 *.mp4
@@ -36,3 +34,5 @@ music_stems/
 
 # the per-run log is committed by the server; local runs leave theirs out
 .work/
+assets/emoji/noto/3D/
+assets/emoji/noto/third_party/
