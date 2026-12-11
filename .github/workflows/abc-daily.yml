@@ -79,7 +79,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p history
-          python -m engine.publish.daily --channel "$CHANNEL" --count "$COUNT" --privacy "$PRIVACY" 2>&1 | tee "history/last_run_$CHANNEL.log"
+          { echo "commit $(git rev-parse --short HEAD)  emoji svgs: $(ls assets/emoji/noto/2D/svg | wc -l)"
+            python -m engine.publish.daily --channel "$CHANNEL" --count "$COUNT" --privacy "$PRIVACY"; } 2>&1 | tee "history/last_run_$CHANNEL.log"
 
       - name: Save song stems + models
         if: always()
@@ -95,6 +96,13 @@ jobs:
         run: |
           git config user.name "abc-bot"
           git config user.email "abc-bot@users.noreply.github.com"
-          git add -f registry.sqlite history/
-          git commit -m "daily run $CHANNEL $(date -u +%F) [skip ci]" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          git add -f registry.sqlite history/ .cache/legibility.json .cache/legibility_ops.json
+          git commit -q -m "daily run $CHANNEL $(date -u +%F) [skip ci]" || exit 0
+          git checkout -q -- . 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q -X theirs && git push -q; then echo "pushed"; exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep 10
+          done
+          echo "could not push to main; saving the log on branch run-log-$CHANNEL"
+          git push -q -f origin HEAD:refs/heads/run-log-$CHANNEL
+          exit 1
