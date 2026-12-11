@@ -50,6 +50,9 @@ class Segment:
         return self.f1 - self.f0
 
 
+STOCK_CATEGORIES = {"animal", "food", "vehicle", "nature", "instrument"}   # stock clips only for these words
+
+
 class Show:
     def __init__(self, mm, seed: int, lex: Lexicon | None = None, log: ParamLog | None = None, store=None, pool: Pool | None = None, video_id: str = ""):
         self.mm, self.tree, self.log = mm, SeedTree(seed), log if log is not None else ParamLog()
@@ -106,9 +109,12 @@ class Show:
         out: dict[int, Choice] = {}
         self.footage_why: dict[int, str] = {}
         first: dict[str, int] = {}
+        safe: set[str] = set()
         for s in self.slots:
             first.setdefault(norm(s.lyric.entry.word), s.k)
-        eligible = [k for w, k in first.items() if self.pool is not None and self.pool.windows(w)]
+            if s.lyric.entry.category in STOCK_CATEGORIES:
+                safe.add(norm(s.lyric.entry.word))
+        eligible = [k for w, k in first.items() if self.pool is not None and w in safe and self.pool.windows(w)]
         with build_context(self.tree.node("video/footage_plan"), self.log):
             self.macro_share = P((0.3, 0.5), "macro_share")
         n_macro = int(round(self.macro_share * len(eligible)))
@@ -118,6 +124,8 @@ class Show:
             wid = norm(s.lyric.entry.word)
             if self.pool is None or first[wid] != s.k:
                 out[s.k], why = Choice(MACRO_RUNG, None, BASE_ID), "second occurrence of the word" if self.pool is not None else "no pool"
+            elif wid not in safe:
+                out[s.k], why = Choice(MACRO_RUNG, None, BASE_ID), "no stock for this kind of word (people / objects)"
             elif s.k in macro:
                 out[s.k], why = Choice(MACRO_RUNG, None, BASE_ID), "per-video macro share"
             else:

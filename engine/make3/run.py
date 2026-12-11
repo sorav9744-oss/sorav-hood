@@ -256,7 +256,7 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     res.path, res.ok = str(final), True
     try:                                       # upload kit next to the video: <name>.txt (title/description/tags) + <name>.jpg
         from engine.publish.meta import build as build_upload_kit
-        kit = build_upload_kit(final, seed, [s for s in show.slots if s.f1 <= f_to], show.used_plans(), f_to / FPS, store)
+        kit = build_upload_kit(final, seed, [s for s in show.slots if s.f1 <= f_to], show.used_plans(), f_to / FPS, store, stock_blocks=res.stock_blocks)
         res.title = kit.title
         res.kit = {"title": kit.title, "description": kit.description, "tags": kit.tags, "thumbnail": str(kit.thumbnail),
                    "template": kit.template}

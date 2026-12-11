@@ -81,9 +81,10 @@ CLOSINGS = [
 ]
 ABOUT = [
     "About this video:",
-    "- 100% original animation made with our own animation software. The 3D letters, characters, colours, camera moves and "
+    "- Original animation made with our own animation software. The 3D letters, characters, colours, camera moves and "
     "the music arrangement are generated new for this video, so every video on this channel is different.",
-    "- No re-uploaded, compiled or third-party footage is used.",
+    "{FOOTAGE}",
+    "- 3D animal and kid characters: CC0 models by Quaternius, animated by us to the song.",
     "- Made for kids: an educational alphabet and phonics song for toddlers and preschoolers (ages 1-5). Watch together!",
     "- Music: our own ABC song with a backing track arranged fresh for this video.",
 ]
@@ -183,14 +184,19 @@ def _chapters(words, duration: float) -> list[str]:
     return [f"{int(t // 60)}:{int(t % 60):02d} {name}" for t, name in marks]
 
 
-def _description(rng, words, duration, feat) -> str:
+FOOTAGE_NONE = "- No re-uploaded, compiled or third-party footage is used."
+FOOTAGE_SOME = ("- A few short real-world clips (free licence, Pexels / Pixabay) show what some words look like; everything else, "
+                "including all letters and characters, is our own animation.")
+
+
+def _description(rng, words, duration, feat, stock_blocks: int = 0) -> str:
     pairs = ", ".join(f"{L} for {w}" for L, w, _ in words)
     parts = [OPENINGS[int(rng.integers(0, len(OPENINGS)))], "", f"In this video: {pairs}."]
     ch = _chapters(words, duration)
     if ch:
         parts += ["", *ch]
     tags = list(rng.choice(HASHTAGS, size=3, replace=False))
-    parts += ["", CLOSINGS[int(rng.integers(0, len(CLOSINGS)))], "", *ABOUT, "", " ".join(tags)]
+    parts += ["", CLOSINGS[int(rng.integers(0, len(CLOSINGS)))], "", *[x.replace("{FOOTAGE}", FOOTAGE_SOME if stock_blocks else FOOTAGE_NONE) for x in ABOUT], "", " ".join(tags)]
     return "\n".join(parts)
 
 
@@ -254,13 +260,13 @@ def _thumbnail(rng, video: Path, slots, plans, feat, history, out: Path, duratio
     return raw
 
 
-def build(video: Path, seed: int, slots, plans, duration: float, store) -> UploadKit:
+def build(video: Path, seed: int, slots, plans, duration: float, store, stock_blocks: int = 0) -> UploadKit:
     """Write ``<video>.txt`` (title / description / tags, ready to paste) and ``<video>.jpg`` next to the video."""
     rng = np.random.default_rng(stable_int(f"publish/{seed}", 31))
     history = store.published(HISTORY) if store is not None else []
     words = _words(slots)
     title, tpl, feat = _pick_title(rng, words, history)
-    desc = _description(rng, words, duration, feat)
+    desc = _description(rng, words, duration, feat, stock_blocks)
     tags = _tags(rng, feat, words)
     thumb = video.with_suffix(".jpg")
     thumb_text = _thumbnail(rng, video, slots, plans, feat, history, thumb, duration)

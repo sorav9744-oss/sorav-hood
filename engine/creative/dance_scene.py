@@ -13,6 +13,7 @@ from engine.core.params import P, build_context
 from engine.core.seedtree import SeedTree
 from engine.core.variation import ParamLog
 from engine.creative.camera import CAMERA_SPEC, cam_at
+from engine.creative.cast3d import Dancer, pick_cast
 from engine.creative.dance import Choreo, plan_choreo
 from engine.creative.director import draw_caption, pick_genome
 from engine.creative.kid import KID_SPEC, Kid
@@ -49,21 +50,32 @@ class DanceScene:
         with build_context(node.child("look"), log):
             self.look = draw_look("look")
         self.kids: list[Kid] = []
-        hist = kid_hist if kid_hist is not None else np.zeros((0, KID_SPEC.dim))
-        for i in range(self.n_kids):
-            g, _d = choose(KID_SPEC, node.child(f"cast{i}").rng, hist, None, CAND_K)
-            hist = np.vstack([hist, G.encode(KID_SPEC, g)[None, :]])
-            with build_context(node.child(f"kid{i}"), log):
-                self.kids.append(Kid(tr, g))
+        self.dancers: list[Dancer] = []
+        crng0 = node.child("cast3d").rng
+        cast = pick_cast(crng0, min(self.n_kids, int(crng0.integers(3, 6))))  # real rigged 3D characters (assets/characters), 3-5 of them
+        if cast:
+            self.n_kids = len(cast)
+        else:                                                                 # fallback: the procedural toy kids
+            hist = kid_hist if kid_hist is not None else np.zeros((0, KID_SPEC.dim))
+            for i in range(self.n_kids):
+                g, _d = choose(KID_SPEC, node.child(f"cast{i}").rng, hist, None, CAND_K)
+                hist = np.vstack([hist, G.encode(KID_SPEC, g)[None, :]])
+                with build_context(node.child(f"kid{i}"), log):
+                    self.kids.append(Kid(tr, g))
         self.choreo: Choreo = plan_choreo(mm.beatmap, lambda t: float(mm.energy_at(t)), self.t0, self.t1, self.n_kids, node.child("choreo"), log)
+        if cast:
+            crng = node.child("cast3d.moves").rng
+            self.dancers = [Dancer(tr, name, np.random.default_rng(int(crng.integers(1, MAX_SEED))), mm.beatmap,
+                                   lambda t: float(mm.energy_at(t)), self.t0, self.t1) for name in cast]
         # framing: pull the camera back until the widest formation and the tallest kid fit the frame
-        half_w = max(abs(x) for form in self.choreo.forms for x, _z, _y in form) + ARMSPAN_HALF
-        tall = max(k.height for k in self.kids)
+        self.spread = 1.2 if self.dancers else 1.0                     # the 3D cast is wider than the toy kids
+        half_w = max(abs(x) for form in self.choreo.forms for x, _z, _y in form) * self.spread + ARMSPAN_HALF * (1.15 if self.dancers else 1.0)
+        tall = max([k.height for k in self.kids] + [d.height for d in self.dancers])
         fov = np.radians(self.camera_g["fov"] + self.camera_g["fov_breathe"] + self.camera_g["punch_deg"])
         need = max(half_w * self.kid_scale / (np.tan(fov / 2) * gl_a.W / gl_a.H), tall * self.kid_scale / (2 * np.tan(fov / 2))) * self.frame_margin
         self.camera_g = {**self.camera_g, "dist": float(need) * self.dist_k, "look_y": tall * self.kid_scale * 0.5, "height": tall * self.kid_scale * self.cam_height}
-        # root-height tracks -> pupil accelerations (eyes slosh when the kid bounces)
-        self.tracks = np.zeros((self.n_kids, self.n + 2))
+        # root-height tracks -> pupil accelerations (eyes slosh when the kid bounces); the 3D cast has its own eyes
+        self.tracks = np.zeros((len(self.kids), self.n + 2))
         for i, kid in enumerate(self.kids):
             for f in range(self.n + 2):
                 pose, _pos = self.choreo.pose(i, (f0 + f) / FPS)
@@ -118,7 +130,13 @@ class DanceScene:
         t = (self.f0 + f) / FPS
         mouth = int(self.mm.sing_level(t))
         items = []
-        for i in range(self.n_kids):
+        for i, d in enumerate(self.dancers):
+            pose, (x, z, yaw) = self.choreo.pose(i, t)
+            sc = self.kid_scale * d.size
+            items.append(Placed(d.parts_at(t), ((x * self.spread + pose.get("sway", 0.0)) * self.kid_scale,
+                                                max(0.0, pose.get("hop", 0.0)) * sc * 0.6, z * self.spread * self.kid_scale),
+                                yaw=yaw * 0.5 + d.yaw_off, scale_=sc))
+        for i in range(len(self.kids)):
             kid = self.kids[i]
             pose, (x, z, yaw) = self.choreo.pose(i, t)
             joints, root_y = kid.fk(pose)
@@ -155,6 +173,8 @@ class DanceScene:
     def release(self) -> None:
         for k in self.kids:
             k.release()
+        for d in self.dancers:
+            d.release()
         if self.title:
             self.title_tex.release()
         self.yuv.release()

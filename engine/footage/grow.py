@@ -102,13 +102,20 @@ def candidates(word: str, category: str = "object", per_query: int = 8) -> list[
     return [c for c in uniq if c.width >= c.height and c.height >= MIN_H and c.duration >= MIN_DURATION and runtime.good_candidate(c, word, category)]
 
 
-def grow(word: str, max_windows: int, pool: Pool, category: str = "object", clip: bool = False, log=print, clip_top_k: int = 1) -> int:
+def safe_check(word: str, path: Path) -> tuple[bool, str]:
+    from engine.footage.clipcheck import safe_check_video
+    from engine.lexicon import load_lexicon
+    return safe_check_video(path, word, [e.word for e in load_lexicon().entries])
+
+
+def grow(word: str, max_windows: int, pool: Pool, category: str = "object", clip: bool = False, log=print, clip_top_k: int = 1,
+         safe: bool = False, max_candidates: int = 12) -> int:
     """Add up to ``max_windows`` windows for ``word`` to the pool; returns how many were added."""
     wid = norm(word)
     have = {w.clip_id for w in pool.windows(wid)}
     added = 0
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    for c in candidates(word, category):
+    for c in candidates(word, category)[:max_candidates]:
         if added >= max_windows:
             break
         cid = f"{c.src}:{c.id}"
@@ -123,6 +130,11 @@ def grow(word: str, max_windows: int, pool: Pool, category: str = "object", clip
             if clip and not clip_check(word, raw, clip_top_k):
                 log(f"  skip {cid}: CLIP says it is not a {word}")
                 continue
+            if safe:
+                ok, why = safe_check(word, raw)
+                if not ok:
+                    log(f"  skip {cid}: {why}")
+                    continue
             starts = motion_windows(raw)
             for k, st in enumerate(starts):
                 if added >= max_windows:

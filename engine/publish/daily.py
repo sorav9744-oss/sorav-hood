@@ -75,6 +75,44 @@ def pick_song(store, avoid: set[str]) -> str | None:
     return str(order[0])
 
 
+STOCK_CATEGORIES = {"animal", "food", "vehicle", "nature", "instrument"}   # never people / ambiguous objects on a kids' channel
+FOOTAGE_PER_WORD = 3          # windows a word should have in the pool before a video uses it
+FOOTAGE_BUDGET_S = 900        # at most this long spent downloading footage before one video
+
+
+def ensure_footage(song: str, store, log=print) -> None:
+    """Fill the footage pool for the words this song sings (Pexels + Pixabay; needs PEXELS_API_KEY / PIXABAY_API_KEY)."""
+    import time as _t
+    from engine.config import cfg
+    if not cfg().get("stock_footage", False):
+        return
+    from engine import env as _env
+    if not (_env.key("PEXELS_API_KEY") or _env.key("PIXABAY_API_KEY")):
+        log("[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only")
+        return
+    from engine.footage.grow import grow
+    from engine.footage.pool import Pool
+    from engine.lexicon import load_lexicon, norm
+    from engine.music.analysis import analyze_music
+    from engine.music.lyrics import find_lyric_blocks
+    mm = analyze_music(Path(song), log=lambda *a: None)
+    blocks = find_lyric_blocks(list(mm.words), load_lexicon()) if mm.words else []
+    words = list(dict.fromkeys(norm(b.entry.word) for b in blocks if b.entry.category in STOCK_CATEGORIES))
+    pool, t0, added = Pool(store), _t.time(), 0
+    for w in words:
+        if _t.time() - t0 > FOOTAGE_BUDGET_S:
+            log("[daily] stock footage: time budget used, the rest next time")
+            break
+        have = len(pool.windows(w))
+        if have >= FOOTAGE_PER_WORD:
+            continue
+        try:
+            added += grow(w, FOOTAGE_PER_WORD - have, pool, log=log, safe=True)
+        except Exception as e:  # noqa: BLE001 - a word without footage just keeps its 3D shot
+            log(f"[daily] stock footage for '{w}' failed: {e}")
+    log(f"[daily] stock footage: {added} new window(s) for {len(words)} word(s) in {_t.time() - t0:.0f} s")
+
+
 def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, draft: bool, limit_s: float | None,
         date: str | None, log=print) -> int:
     from engine.make3.run import make
@@ -106,6 +144,11 @@ def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, d
             song = pick_song(store, avoid)
             seed = _seed(date, channel, i, attempt)
             log(f"[daily] video {i + 1}: seed {seed}  song {Path(song).name if song else '?'}  (attempt {attempt + 1})")
+            if song:
+                try:
+                    ensure_footage(song, store, log)
+                except Exception:  # noqa: BLE001
+                    log(traceback.format_exc())
             try:
                 res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
             except Exception:  # noqa: BLE001
@@ -125,7 +168,7 @@ def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, d
             from engine.publish import youtube as Y
             k = i - done_today
             publish_at = None
-            if k > 0 and spread_h > 0:
+            if k > 0 and spread_h > 0 and privacy == "public":
                 publish_at = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=spread_h * k)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
             try:
                 vid = Y.upload(svc, Path(res.path), kit["title"], kit["description"], kit["tags"], privacy=privacy,

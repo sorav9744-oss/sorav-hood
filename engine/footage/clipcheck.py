@@ -85,4 +85,34 @@ def clip_check_video(path: Path, word: str, catalog_words: list[str], top_k: int
     return bool((ranks < top_k).sum() * 2 > len(ims)), float(pr[:, idx].mean())
 
 
-__all__ = ["OFFLINE_ONLY", "clip_check_video", "probabilities"]
+PEOPLE = ["a person", "a woman", "a man", "a child", "a group of people", "a human face", "a human hand", "a brand logo", "text on a sign"]
+
+
+def safe_check_video(path: Path, word: str, catalog_words: list[str], frames: int = 4, people_max: float = 0.12) -> tuple[bool, str]:
+    """Stricter check for a kids' channel: ``word`` must be the TOP match on most sampled frames, and no frame may look like people,
+    faces, hands, logos or text (their summed probability stays under ``people_max``). -> (ok, reason)."""
+    import cv2
+    cap = cv2.VideoCapture(str(path))
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    ims = []
+    for f in np.linspace(0.1, 0.9, frames):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(f * max(n - 1, 0)))
+        ok, im = cap.read()
+        if ok:
+            ims.append(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
+    cap.release()
+    if not ims:
+        return False, "unreadable"
+    words = list(dict.fromkeys([word, *catalog_words]))
+    labels = words + PEOPLE
+    pr = probabilities(ims, labels)
+    people = pr[:, len(words):].sum(1)
+    if float(people.max()) > people_max:
+        return False, f"people/logo/text p={float(people.max()):.2f}"
+    top1 = (pr[:, :len(words)].argmax(1) == 0)
+    if top1.sum() * 2 <= len(ims):
+        return False, f"not clearly a {word} (top-1 on {int(top1.sum())}/{len(ims)} frames)"
+    return True, f"ok p={float(pr[:, 0].mean()):.2f}"
+
+
+__all__ = ["OFFLINE_ONLY", "PEOPLE", "clip_check_video", "probabilities", "safe_check_video"]

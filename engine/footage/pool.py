@@ -53,7 +53,20 @@ class Pool:
         self.con.commit()
 
     # ── windows ─────────────────────────────────────────────────────────────
+    @staticmethod
+    def _rel(path: str) -> str:
+        try:
+            return Path(path).resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return path
+
+    @staticmethod
+    def _abs(path: str) -> str:
+        p = Path(path)
+        return str(p if p.is_absolute() else ROOT / p)
+
     def add(self, w: Window) -> bool:
+        w = Window(w.word_id, w.clip_id, self._rel(w.path), w.start, w.length, w.license, w.author, w.page_url, w.offset)
         cur = self.con.execute("INSERT OR IGNORE INTO footage_windows (word_id, clip_id, path, start, length, license, author, page_url, added, offset) VALUES (?,?,?,?,?,?,?,?,?,?)",
                                (w.word_id, w.clip_id, w.path, w.start, w.length, w.license, w.author, w.page_url, time.time(), w.offset))
         self.con.commit()
@@ -62,7 +75,12 @@ class Pool:
     def windows(self, word_id: str) -> list[Window]:
         rows = self.con.execute("SELECT word_id, clip_id, path, start, length, license, author, page_url, offset FROM footage_windows WHERE word_id=? ORDER BY clip_id, start",
                                 (word_id,)).fetchall()
-        return [Window(*r) for r in rows]
+        out = []
+        for r in rows:                      # only windows whose clip file is on this machine (the server keeps footage/ in its cache)
+            w = Window(r[0], r[1], self._abs(r[2]), *r[3:])
+            if Path(w.path).exists():
+                out.append(w)
+        return out
 
     def count(self, word_id: str | None = None) -> int:
         if word_id:

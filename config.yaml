@@ -4,7 +4,7 @@ bpm: 120                 # default grid; analyze-track may propose another
 resolution: [1920, 1080]
 draft_resolution: [960, 540]
 channel_salt: "abc-kids-v1"
-stock_footage: false     # false = every block is our own 3D shot (no Pexels/Pixabay clips): 100 % original frames
+stock_footage: true      # true = after some letters a short Pexels/Pixabay clip of the word (pool in footage/); false = 100 % own 3D frames
 workers: 2
 
 paths:

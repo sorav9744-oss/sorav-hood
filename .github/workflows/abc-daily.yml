@@ -1,7 +1,7 @@
 # Render brand-new ABC videos on this repo's server and upload them to this repo's channel.
 #   prajmulik49-stack/s-clips   -> channel A (secrets YT_A_*)
 #   sorav9744-oss/sorav-hood    -> channel B (secrets YT_B_*)
-# Daily: 2 videos (the 1st public at once, the 2nd scheduled 8 h later). A push that changes .github/run-now starts a run of 2 videos now.
+# Daily: 2 videos (the 1st public at once, the 2nd scheduled 8 h later). A push that changes .github/run-now starts a run now (its text may say e.g. "count=1 privacy=private").
 name: ABC daily videos
 
 on:
@@ -39,6 +39,8 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: "1"
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}       # stock footage (optional: without the keys every block is the 3D shot)
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       YT_A_CLIENT_ID: ${{ secrets.YT_A_CLIENT_ID }}
       YT_A_CLIENT_SECRET: ${{ secrets.YT_A_CLIENT_SECRET }}
       YT_A_REFRESH_TOKEN: ${{ secrets.YT_A_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
@@ -68,9 +70,13 @@ jobs:
         with:
           path: |
             music_stems
+            footage
+            .cache/models
             ~/.cache/torch/hub
-          key: stems-v1-${{ github.run_id }}
-          restore-keys: stems-v1-
+          key: stems-v2-${{ github.run_id }}
+          restore-keys: |
+            stems-v2-
+            stems-v1-
 
       - name: OpenGL check
         run: python -c "from engine.render.gl import GL; g = GL(64, 64); print(g.info)"
@@ -79,6 +85,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p history
+          if [ "${{ github.event_name }}" = "push" ] && [ -f .github/run-now ]; then   # e.g. "count=1 privacy=private"
+            COUNT=$(grep -oE 'count=[0-9]+' .github/run-now | cut -d= -f2 || true); COUNT=${COUNT:-2}
+            PRIVACY=$(grep -oE 'privacy=[a-z]+' .github/run-now | cut -d= -f2 || true); PRIVACY=${PRIVACY:-public}
+          fi
           { echo "commit $(git rev-parse --short HEAD)  emoji svgs: $(ls assets/emoji/noto/2D/svg | wc -l)"
             python -m engine.publish.daily --channel "$CHANNEL" --count "$COUNT" --privacy "$PRIVACY"; } 2>&1 | tee "history/last_run_$CHANNEL.log"
 
@@ -88,8 +98,10 @@ jobs:
         with:
           path: |
             music_stems
+            footage
+            .cache/models
             ~/.cache/torch/hub
-          key: stems-v1-${{ github.run_id }}
+          key: stems-v2-${{ github.run_id }}
 
       - name: Commit history + registry
         if: always()
