@@ -55,7 +55,7 @@ jobs:
           cache-dependency-path: requirements-ci.txt
 
       - name: System packages (ffmpeg, Mesa software OpenGL)
-        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 mesa-utils
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 mesa-utils tesseract-ocr tesseract-ocr-eng
 
       - name: Python packages
         run: |
