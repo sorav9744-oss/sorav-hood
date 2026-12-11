@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 167, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 163, in main
+    return run(a.channel, a.count, a.privacy, a.spread_hours, not a.no_upload, a.draft, a.limit_s, a.date)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 80, in run
+    from engine.make3.run import make
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 29, in <module>
+    from engine.creative.show import Show
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 24, in <module>
+    from engine.footage.ladder import MACRO_RUNG, RUNG_NAMES, Choice
+ModuleNotFoundError: No module named 'engine.footage.ladder'
