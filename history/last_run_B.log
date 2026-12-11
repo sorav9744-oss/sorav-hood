@@ -1,8 +1,9 @@
+commit 3e81d77  emoji svgs: 3751
 [daily] other channel's history not readable (HTTP Error 404: Not Found); using the local copy (0 rows)
 [daily] channel B  date 2026-12-11  count 2  history: own 0, other channel 0
 [daily] uploading to: Sourav jyoshi hood
 [daily] video 1: seed 884887212362183423  song 1.mp3  (attempt 1)
-[make] run 20261211-082203_884887212362183423  song 1.mp3  1920x1080
+[make] run 20261211-091020_884887212362183423  song 1.mp3  1920x1080
 [make] arrangement four_floor / marimba/arp:arp8/updown / root_quarters/round / bed warm_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
 Traceback (most recent call last):
@@ -15,41 +16,28 @@ Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
     cur = (seg, self.renderer(seg, tr, ga, gb))
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav-hood/sorav-hood/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
+    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
+    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
+    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
+    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
+    out = ocr_char(variant, size, psm)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
+    raise RuntimeError("tesseract not found (needed for the legibility gate)")
+RuntimeError: tesseract not found (needed for the legibility gate)
 
 [daily] attempt 1 failed: exception
 [daily] video 1: seed 391103829045158960  song 1.mp3  (attempt 2)
-[make] run 20261211-082434_391103829045158960  song 1.mp3  1920x1080
+[make] run 20261211-091340_391103829045158960  song 1.mp3  1920x1080
 [make] arrangement bounce / uke/rhythm:offbeat / root_fifth/sub / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -61,41 +49,28 @@ Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
     cur = (seg, self.renderer(seg, tr, ga, gb))
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav-hood/sorav-hood/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
+    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
+    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
+    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
+    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
+    out = ocr_char(variant, size, psm)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
+    raise RuntimeError("tesseract not found (needed for the legibility gate)")
+RuntimeError: tesseract not found (needed for the legibility gate)
 
 [daily] attempt 2 failed: exception
 [daily] video 1: seed 625387880954619726  song 1.mp3  (attempt 3)
-[make] run 20261211-082649_625387880954619726  song 1.mp3  1920x1080
+[make] run 20261211-091640_625387880954619726  song 1.mp3  1920x1080
 [make] arrangement funk / organ/arp:arp_dotted/alberti / octave_bounce/square / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -107,41 +82,28 @@ Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
     cur = (seg, self.renderer(seg, tr, ga, gb))
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav-hood/sorav-hood/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
+    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
+    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
+    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
+    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
+    out = ocr_char(variant, size, psm)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
+    raise RuntimeError("tesseract not found (needed for the legibility gate)")
+RuntimeError: tesseract not found (needed for the legibility gate)
 
 [daily] attempt 3 failed: exception
 [daily] video 2: seed 1018902871470490986  song 1.mp3  (attempt 1)
-[make] run 20261211-082904_1018902871470490986  song 1.mp3  1920x1080
+[make] run 20261211-091941_1018902871470490986  song 1.mp3  1920x1080
 [make] arrangement afro / organ/rhythm:eighths / follow_kick/sub / bed choir  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -153,41 +115,28 @@ Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
     cur = (seg, self.renderer(seg, tr, ga, gb))
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav-hood/sorav-hood/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
+    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
+    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
+    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
+    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
+    out = ocr_char(variant, size, psm)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
+    raise RuntimeError("tesseract not found (needed for the legibility gate)")
+RuntimeError: tesseract not found (needed for the legibility gate)
 
 [daily] attempt 1 failed: exception
 [daily] video 2: seed 372918403730971358  song 1.mp3  (attempt 2)
-[make] run 20261211-083121_372918403730971358  song 1.mp3  1920x1080
+[make] run 20261211-092242_372918403730971358  song 1.mp3  1920x1080
 [make] arrangement four_floor / marimba/rhythm:push / root_eighths/pluck / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -199,41 +148,28 @@ Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
     cur = (seg, self.renderer(seg, tr, ga, gb))
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav-hood/sorav-hood/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
+    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
+    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
+    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
+    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
+    out = ocr_char(variant, size, psm)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
+    raise RuntimeError("tesseract not found (needed for the legibility gate)")
+RuntimeError: tesseract not found (needed for the legibility gate)
 
 [daily] attempt 2 failed: exception
 [daily] video 2: seed 525933236772273982  song 1.mp3  (attempt 3)
-[make] run 20261211-083335_525933236772273982  song 1.mp3  1920x1080
+[make] run 20261211-092543_525933236772273982  song 1.mp3  1920x1080
 [make] arrangement four_floor / epiano/arp:arp_dotted/updown / octave_bounce/fm / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -245,37 +181,24 @@ Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
     cur = (seg, self.renderer(seg, tr, ga, gb))
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav-hood/sorav-hood/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
+    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
+    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
+    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
+    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
+    out = ocr_char(variant, size, psm)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
+    raise RuntimeError("tesseract not found (needed for the legibility gate)")
+RuntimeError: tesseract not found (needed for the legibility gate)
 
 [daily] attempt 3 failed: exception
 [daily] finished: 0/2 ok
