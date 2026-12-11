@@ -1,204 +1,37 @@
-commit 3e81d77  emoji svgs: 3751
+commit 0a32374  emoji svgs: 3751
 [daily] other channel's history not readable (HTTP Error 404: Not Found); using the local copy (0 rows)
 [daily] channel B  date 2026-12-11  count 2  history: own 0, other channel 0
 [daily] uploading to: Sourav jyoshi hood
 [daily] video 1: seed 884887212362183423  song 1.mp3  (attempt 1)
-[make] run 20261211-091020_884887212362183423  song 1.mp3  1920x1080
+[make] run 20261211-093339_884887212362183423  song 1.mp3  1920x1080
 [make] arrangement four_floor / marimba/arp:arp8/updown / root_quarters/round / bed warm_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-Traceback (most recent call last):
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
-    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
-    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
-    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
-    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
-    out = ocr_char(variant, size, psm)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
-    raise RuntimeError("tesseract not found (needed for the legibility gate)")
-RuntimeError: tesseract not found (needed for the legibility gate)
-
-[daily] attempt 1 failed: exception
-[daily] video 1: seed 391103829045158960  song 1.mp3  (attempt 2)
-[make] run 20261211-091340_391103829045158960  song 1.mp3  1920x1080
-[make] arrangement bounce / uke/rhythm:offbeat / root_fifth/sub / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
-    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
-    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
-    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
-    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
-    out = ocr_char(variant, size, psm)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
-    raise RuntimeError("tesseract not found (needed for the legibility gate)")
-RuntimeError: tesseract not found (needed for the legibility gate)
-
-[daily] attempt 2 failed: exception
-[daily] video 1: seed 625387880954619726  song 1.mp3  (attempt 3)
-[make] run 20261211-091640_625387880954619726  song 1.mp3  1920x1080
-[make] arrangement funk / organ/arp:arp_dotted/alberti / octave_bounce/square / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
-    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
-    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
-    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
-    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
-    out = ocr_char(variant, size, psm)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
-    raise RuntimeError("tesseract not found (needed for the legibility gate)")
-RuntimeError: tesseract not found (needed for the legibility gate)
-
-[daily] attempt 3 failed: exception
-[daily] video 2: seed 1018902871470490986  song 1.mp3  (attempt 1)
-[make] run 20261211-091941_1018902871470490986  song 1.mp3  1920x1080
-[make] arrangement afro / organ/rhythm:eighths / follow_kick/sub / bed choir  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
-    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
-    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
-    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
-    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
-    out = ocr_char(variant, size, psm)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
-    raise RuntimeError("tesseract not found (needed for the legibility gate)")
-RuntimeError: tesseract not found (needed for the legibility gate)
-
-[daily] attempt 1 failed: exception
-[daily] video 2: seed 372918403730971358  song 1.mp3  (attempt 2)
-[make] run 20261211-092242_372918403730971358  song 1.mp3  1920x1080
-[make] arrangement four_floor / marimba/rhythm:push / root_eighths/pluck / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
-    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
-    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
-    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
-    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
-    out = ocr_char(variant, size, psm)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
-    raise RuntimeError("tesseract not found (needed for the legibility gate)")
-RuntimeError: tesseract not found (needed for the legibility gate)
-
-[daily] attempt 2 failed: exception
-[daily] video 2: seed 525933236772273982  song 1.mp3  (attempt 3)
-[make] run 20261211-092543_525933236772273982  song 1.mp3  1920x1080
-[make] arrangement four_floor / epiano/arp:arp_dotted/updown / octave_bounce/fm / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/show.py", line 204, in renderer
-    return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/block.py", line 66, in __init__
-    self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 85, in build_letter_body
-    m, rec = legible_recipe(m, font, char, g["op_strength"] * P((0.15, 0.5), "op.scale"))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/creative/letters.py", line 72, in legible_recipe
-    if iou(m0, m1) >= IOU_OK or reads_mask(font, char, _bucket(rec), m1):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 125, in reads_mask
-    out = ocr_char(variant, size, psm)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sorav-hood/sorav-hood/engine/geom/legibility.py", line 59, in ocr_char
-    raise RuntimeError("tesseract not found (needed for the legibility gate)")
-RuntimeError: tesseract not found (needed for the legibility gate)
-
-[daily] attempt 3 failed: exception
-[daily] finished: 0/2 ok
+rungs: 1=0, 2=0, 3=0, 4=0, 5=28
+macro share 0.36; reasons: {'no pool': 28}
+[make] block  0 A apple        8%  804 MB
+[make] block  8 I ironing board  24%  834 MB
+[make] block 16 Q queen       44%  856 MB
+[make] block 24 Y yellow bus  69%  864 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: ABC Learning for Kids 🍎 | The ABC Alphabet Song | Learn ABCD Video With Cartoon Umbrella
+[make] done: ABC_20261211-0951_884887212362183423.mp4  176s video in 1072s  (6.6 fps render)  peak 874 MB  30337 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/rY32kzVmKaA  public  ABC Learning for Kids 🍎 | The ABC Alphabet Song | Learn ABCD Video With Cartoon Umbrella
+[daily] video 2: seed 1018902871470490986  song 10.mp3  (attempt 1)
+[make] run 20261211-095134_1018902871470490986  song 10.mp3  1920x1080
+  demucs htdemucs_ft: 10.mp3 ...
+  harmony: 322 beats, bar phase 0 (drum parity 0 (conf 2.13), chord-change votes {0: 70, 2: 38})
+  harmony: key F maj, chord fit 1.04, 6 distinct chords
+[make] arrangement bounce / harp/rhythm:offbeat / walk/saw / bed organ_pad  novelty 1.00  QA PASS
+rungs: 1=0, 2=0, 3=0, 4=0, 5=26
+macro share 0.38; reasons: {'no pool': 26}
+[make] block  0 A apple        4%  1158 MB
+[make] block  8 I ice cream truck  29%  1224 MB
+[make] block 16 Q cool to check it's  54%  1225 MB
+[make] block 24 Y yard        83%  1242 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: C is For Cactus | Learning Alphabet | Master Alphabet Letters Sounds & First Words
+[make] done: ABC_20261211-1011_1018902871470490986.mp4  149s video in 1196s  (7.3 fps render)  peak 1242 MB  29179 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/WUMb1Rspdx0  scheduled 2026-12-11T18:11:31.000Z  C is For Cactus | Learning Alphabet | Master Alphabet Letters Sounds & First Words
+[daily] finished: 2/2 ok
