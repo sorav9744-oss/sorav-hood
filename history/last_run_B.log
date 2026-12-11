@@ -2,10 +2,7 @@
 [daily] channel B  date 2026-12-11  count 2  history: own 0, other channel 0
 [daily] uploading to: Sourav jyoshi hood
 [daily] video 1: seed 884887212362183423  song 1.mp3  (attempt 1)
-[make] run 20261211-072055_884887212362183423  song 1.mp3  1920x1080
-  demucs htdemucs_ft: 1.mp3 ...
-  harmony: 388 beats, bar phase 3 (drum parity 1 (conf 1.52), chord-change votes {1: 23, 3: 27})
-  harmony: key G maj, chord fit 1.00, 6 distinct chords
+[make] run 20261211-082203_884887212362183423  song 1.mp3  1920x1080
 [make] arrangement four_floor / marimba/arp:arp8/updown / root_quarters/round / bed warm_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
 Traceback (most recent call last):
@@ -52,7 +49,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav
 
 [daily] attempt 1 failed: exception
 [daily] video 1: seed 391103829045158960  song 1.mp3  (attempt 2)
-[make] run 20261211-072828_391103829045158960  song 1.mp3  1920x1080
+[make] run 20261211-082434_391103829045158960  song 1.mp3  1920x1080
 [make] arrangement bounce / uke/rhythm:offbeat / root_fifth/sub / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -98,7 +95,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav
 
 [daily] attempt 2 failed: exception
 [daily] video 1: seed 625387880954619726  song 1.mp3  (attempt 3)
-[make] run 20261211-073023_625387880954619726  song 1.mp3  1920x1080
+[make] run 20261211-082649_625387880954619726  song 1.mp3  1920x1080
 [make] arrangement funk / organ/arp:arp_dotted/alberti / octave_bounce/square / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -144,7 +141,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav
 
 [daily] attempt 3 failed: exception
 [daily] video 2: seed 1018902871470490986  song 1.mp3  (attempt 1)
-[make] run 20261211-073218_1018902871470490986  song 1.mp3  1920x1080
+[make] run 20261211-082904_1018902871470490986  song 1.mp3  1920x1080
 [make] arrangement afro / organ/rhythm:eighths / follow_kick/sub / bed choir  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -190,7 +187,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav
 
 [daily] attempt 1 failed: exception
 [daily] video 2: seed 372918403730971358  song 1.mp3  (attempt 2)
-[make] run 20261211-073413_372918403730971358  song 1.mp3  1920x1080
+[make] run 20261211-083121_372918403730971358  song 1.mp3  1920x1080
 [make] arrangement four_floor / marimba/rhythm:push / root_eighths/pluck / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
@@ -236,7 +233,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/sorav
 
 [daily] attempt 2 failed: exception
 [daily] video 2: seed 525933236772273982  song 1.mp3  (attempt 3)
-[make] run 20261211-073607_525933236772273982  song 1.mp3  1920x1080
+[make] run 20261211-083335_525933236772273982  song 1.mp3  1920x1080
 [make] arrangement four_floor / epiano/arp:arp_dotted/updown / octave_bounce/fm / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/sorav-hood/sorav-hood/engine/publish/daily.py", line 110, in run
