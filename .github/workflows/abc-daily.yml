@@ -5,8 +5,8 @@
 name: ABC daily videos
 
 on:
-  schedule:
-    - cron: "30 0 * * *"          # 06:00 India time
+  # schedule:                    # PAUSED 2026-12-11 until the new 3D characters + stock footage are approved
+  #   - cron: "30 0 * * *"        # 06:00 India time
   workflow_dispatch:
     inputs:
       count:
