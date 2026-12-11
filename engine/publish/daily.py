@@ -22,9 +22,12 @@ import traceback
 import urllib.request
 from pathlib import Path
 
+import numpy as np
+
 from engine.config import ROOT
 
 HIST_DIR = ROOT / "history"
+THUMB_DIR = ROOT / "thumbnail"            # the channel's own thumbnails: one is picked at random for every video
 MUSIC_DIR = ROOT / "music"
 OTHER_SONGS_AVOID = 4
 
@@ -113,6 +116,24 @@ def ensure_footage(song: str, store, log=print) -> None:
     log(f"[daily] stock footage: {added} new window(s) for {len(words)} word(s) in {_t.time() - t0:.0f} s")
 
 
+def pick_thumbnail(seed: int, recent: list[str], out: Path) -> tuple[Path | None, str]:
+    """A random image of thumbnail/ (never one of the ``recent`` ones while others are left), as a 1280x720 JPEG under 2 MB."""
+    from PIL import Image, ImageOps
+    files = sorted(p for p in THUMB_DIR.glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+    if not files:
+        return None, ""
+    fresh = [f for f in files if f.name not in set(recent)] or files
+    rng = np.random.default_rng(seed)
+    src = fresh[int(rng.integers(0, len(fresh)))]
+    img = ImageOps.fit(Image.open(src).convert("RGB"), (1280, 720), Image.LANCZOS)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for q in (92, 85, 75, 65):
+        img.save(out, "JPEG", quality=q, optimize=True)
+        if out.stat().st_size < 1_900_000:
+            break
+    return out, src.name
+
+
 def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, draft: bool, limit_s: float | None,
         date: str | None, log=print) -> int:
     from engine.make3.run import make
@@ -161,9 +182,13 @@ def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, d
             failures += 1
             continue
         kit = res.kit
+        recent = [r.get("thumb", "") for r in (mine + theirs)[-12:]]
+        thumb, thumb_name = pick_thumbnail(res.seed, recent, Path(res.path).with_suffix(".thumb.jpg"))
+        if thumb is None:                        # no thumbnail/ folder: the engine's own frame thumbnail
+            thumb, thumb_name = Path(kit["thumbnail"]), "auto"
         row = {"date": date, "channel": channel, "index": i, "seed": res.seed, "music": res.music, "title": kit["title"],
                "template": kit["template"], "file": Path(res.path).name, "seconds": round(res.seconds_video, 1),
-               "render_s": res.total_s, "arrangement": res.arrangement.get("groove") if res.arrangement else None}
+               "render_s": res.total_s, "thumb": thumb_name, "arrangement": res.arrangement.get("groove") if res.arrangement else None}
         if svc is not None:
             from engine.publish import youtube as Y
             k = i - done_today
@@ -172,7 +197,7 @@ def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, d
                 publish_at = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=spread_h * k)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
             try:
                 vid = Y.upload(svc, Path(res.path), kit["title"], kit["description"], kit["tags"], privacy=privacy,
-                               publish_at=publish_at, thumbnail=Path(kit["thumbnail"]), log=log)
+                               publish_at=publish_at, thumbnail=thumb, log=log)
             except Exception:  # noqa: BLE001
                 log(traceback.format_exc())
                 failures += 1
@@ -180,7 +205,7 @@ def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, d
             row.update(video_id=vid, url=f"https://youtu.be/{vid}", privacy="scheduled" if publish_at else privacy,
                        publish_at=publish_at)
             log(f"[daily] uploaded: https://youtu.be/{vid}  {'scheduled ' + publish_at if publish_at else privacy}  {kit['title']}")
-            for side in (Path(res.path), Path(kit["thumbnail"]), Path(res.path).with_suffix(".txt")):
+            for side in (Path(res.path), Path(kit["thumbnail"]), thumb, Path(res.path).with_suffix(".txt")):
                 side.unlink(missing_ok=True)
         mine.append(row)
         with open(HIST_DIR / f"channel_{channel}.jsonl", "a", encoding="utf-8") as f:
