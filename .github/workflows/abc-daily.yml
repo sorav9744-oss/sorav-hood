@@ -41,7 +41,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       YT_A_CLIENT_ID: ${{ secrets.YT_A_CLIENT_ID }}
       YT_A_CLIENT_SECRET: ${{ secrets.YT_A_CLIENT_SECRET }}
-      YT_A_REFRESH_TOKEN: ${{ secrets.YT_A_REFRESH_TOKEN }}
+      YT_A_REFRESH_TOKEN: ${{ secrets.YT_A_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
       YT_B_CLIENT_ID: ${{ secrets.YT_B_CLIENT_ID }}
       YT_B_CLIENT_SECRET: ${{ secrets.YT_B_CLIENT_SECRET }}
       YT_B_REFRESH_TOKEN: ${{ secrets.YT_B_REFRESH_TOKEN }}
