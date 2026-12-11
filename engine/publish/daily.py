@@ -66,12 +66,27 @@ def _seed(date: str, channel: str, i: int, attempt: int) -> int:
     return int(hashlib.sha256(f"abc-daily|{date}|{channel}|{i}|{attempt}".encode()).hexdigest()[:15], 16)
 
 
+def song_ok(song: Path) -> bool:
+    """A song the daily videos may use: its first pass sings the whole alphabet A..Z in order (no missing or mis-heard letter)."""
+    try:
+        from engine.lexicon import LETTERS, load_lexicon
+        from engine.music.analysis import analyze_music
+        from engine.music.lyrics import find_lyric_blocks
+        mm = analyze_music(Path(song), log=lambda *a: None)
+        blocks = find_lyric_blocks(list(mm.words), load_lexicon()) if mm.words else []
+    except Exception:
+        return True                       # analysis failed here: the render decides (grid fallback)
+    first = "".join(b.letter for b in blocks if b.pass_index == 0)
+    return first == LETTERS
+
+
 def pick_song(store, avoid: set[str]) -> str | None:
     from engine.music.analysis import file_sha
     files = sorted(p for p in MUSIC_DIR.iterdir() if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".flac"))
     if not files:
         return None
     order = sorted(files, key=lambda f: (store.music_last_used(file_sha(f)), f.name))
+    order = [f for f in order if song_ok(f)] or order
     for f in order:
         if f.name not in avoid:
             return str(f)
@@ -135,7 +150,7 @@ def pick_thumbnail(seed: int, recent: list[str], out: Path) -> tuple[Path | None
 
 
 def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, draft: bool, limit_s: float | None,
-        date: str | None, log=print) -> int:
+        date: str | None, log=print, fill: bool = False) -> int:
     from engine.make3.run import make
     from engine.publish import meta
     from engine.unique.store import GenomeStore
@@ -157,6 +172,10 @@ def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, d
     out_dir = ROOT / "out" / "daily"
     HIST_DIR.mkdir(exist_ok=True)
     done_today = sum(1 for r in mine if r.get("date") == date and r.get("video_id"))
+    if fill:                              # top the day up to ``count`` real (non-private) uploads: a backup run after a failed one
+        posted = sum(1 for r in mine if r.get("date") == date and r.get("video_id") and r.get("privacy") != "private")
+        count = max(0, count - posted)
+        log(f"[daily] fill: {posted} posted today, {count} to make")
     failures = 0
     for i in range(done_today, done_today + count):
         res = None
@@ -225,10 +244,11 @@ def main(argv=None) -> int:
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--limit-s", type=float, default=None)
     ap.add_argument("--date", default=None)
+    ap.add_argument("--fill", action="store_true", help="--count is the day's total: make only the videos still missing today")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-    return run(a.channel, a.count, a.privacy, a.spread_hours, not a.no_upload, a.draft, a.limit_s, a.date)
+    return run(a.channel, a.count, a.privacy, a.spread_hours, not a.no_upload, a.draft, a.limit_s, a.date, fill=a.fill)
 
 
 if __name__ == "__main__":

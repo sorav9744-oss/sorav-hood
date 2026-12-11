@@ -33,6 +33,7 @@ class LyricBlock:
     confidence: float
     sung_word: str = ""
     options: tuple[str, ...] = ()   # candidate letters of an unknown name (sung letter, word initial)
+    sung_letter: str = ""           # the letter the singer named ("F is for phone" -> F)
 
     @property
     def word(self) -> str:
@@ -45,6 +46,19 @@ def _is_word(n: str) -> bool:
 
 
 LETTER_S = re.compile(r"[A-Za-z]['’]s[.,!?]?")      # "N's for nut"
+# mis-heard lyrics seen in the songs: never shown on screen or put in a title; the letter gets a real word instead
+JUNK_WORDS = {"l", "yo", "ivus", "yooka", "mini", "over", "vol", "bending", "belle", "nectar", "ink and", "cool to check it's", "seabird", "blocks"}
+FILLER = {"to", "it's", "its", "and", "the", "a", "of", "is", "it", "check", "i", "you", "we", "on", "in", "with", "for", "this", "that"}
+
+
+def _junk(phrase: str) -> bool:
+    """A mis-heard phrase rather than a thing a child can see: a known junk name, an apostrophe, too short, or mostly filler words."""
+    p = phrase.strip().lower()
+    toks = [t for t in re.split(r"[\s-]+", p) if t]
+    return (p in JUNK_WORDS or norm(p) in {norm(j) for j in JUNK_WORDS} or "'" in p or "’" in p or len(norm(p)) < 3
+            or (len(toks) >= 2 and sum(t in FILLER for t in toks) * 2 >= len(toks)))
+
+
 MAX_PHRASE = 5                    # longest object name in tokens ("x marks the spot", "ice cream truck")
 
 
@@ -108,7 +122,8 @@ def find_lyric_blocks(words: list[dict], lex: Lexicon) -> list[LyricBlock]:
         out.append(LyricBlock(letter=ent.letter, entry=ent, pass_index=0, t_letter=float(words[i]["s"]), t_is=float(words[i_is]["s"]),
                               t_word=float(words[j0]["s"]), t_word_end=float(words[i_end]["e"]),
                               t_sfx=float(sfx[0]["s"]) if sfx else None, t_end=float(words[i_end]["e"]), confidence=float(conf),
-                              sung_word=" ".join(words[j]["text"] for j in span[:n]), options=options))
+                              sung_word=" ".join(words[j]["text"] for j in span[:n]), options=options,
+                              sung_letter=sung_letter or ""))
         i = i_end + 1
     prev_idx = -1                                              # unknown names: the sung letter and the word's initial compete; the next letter of the alphabet wins
     for b in out:
@@ -119,7 +134,16 @@ def find_lyric_blocks(words: list[dict], lex: Lexicon) -> list[LyricBlock]:
             if LETTERS[k] != b.entry.letter:
                 b.entry = replace(b.entry, letter=LETTERS[k])
             b.letter = LETTERS[k]
+        elif b.sung_letter in LETTERS and b.sung_letter != b.letter and LETTERS.index(b.sung_letter) == prev_idx + 1:
+            b.letter = b.sung_letter                           # "F is for phone": the screen follows the sung alphabet, not the spelling
+            if norm(b.entry.word).startswith(b.letter.lower()):
+                b.entry = replace(b.entry, letter=b.letter)
         prev_idx = LETTERS.index(b.letter)
+        if (not b.entry.known and _junk(b.entry.word)) or not norm(b.entry.word).startswith(b.letter.lower()):
+            real = sorted((e for e in lex.for_letter(b.letter) if norm(e.word).startswith(b.letter.lower())),
+                          key=lambda e: (len(e.word), e.word))       # mis-heard or mis-spelled ("phone" under F): a real word of that letter
+            if real:
+                b.entry = real[0]
     # passes: a new pass starts whenever the letter index stops increasing; repeated letters keep the more confident line
     clean: list[LyricBlock] = []
     pass_i = 0

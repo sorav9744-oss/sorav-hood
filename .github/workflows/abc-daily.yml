@@ -5,8 +5,9 @@
 name: ABC daily videos
 
 on:
-  # schedule:                    # PAUSED 2026-12-11 until the new 3D characters + stock footage are approved
-  #   - cron: "30 0 * * *"        # 06:00 India time
+  schedule:
+    - cron: "30 0 * * *"          # 06:00 India time: the day's 2 videos
+    - cron: "30 7 * * *"          # 13:00 India time: backup - makes only what the 06:00 run failed to post (usually nothing)
   workflow_dispatch:
     inputs:
       count:
@@ -85,12 +86,13 @@ jobs:
         shell: bash
         run: |
           mkdir -p history
+          FILL=""; [ "${{ github.event_name }}" = "schedule" ] && FILL="--fill"   # scheduled runs top the day up to 2, never past it
           if [ "${{ github.event_name }}" = "push" ] && [ -f .github/run-now ]; then   # e.g. "count=1 privacy=private"
             COUNT=$(grep -oE 'count=[0-9]+' .github/run-now | cut -d= -f2 || true); COUNT=${COUNT:-2}
             PRIVACY=$(grep -oE 'privacy=[a-z]+' .github/run-now | cut -d= -f2 || true); PRIVACY=${PRIVACY:-public}
           fi
           { echo "commit $(git rev-parse --short HEAD)  emoji svgs: $(ls assets/emoji/noto/2D/svg | wc -l)"
-            python -m engine.publish.daily --channel "$CHANNEL" --count "$COUNT" --privacy "$PRIVACY"; } 2>&1 | tee "history/last_run_$CHANNEL.log"
+            python -m engine.publish.daily --channel "$CHANNEL" --count "$COUNT" --privacy "$PRIVACY" $FILL; } 2>&1 | tee "history/last_run_$CHANNEL.log"
 
       - name: Save song stems + models
         if: always()

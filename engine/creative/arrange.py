@@ -232,13 +232,16 @@ class Layer:
                 continue
             seg = s
             if gate is not None:
-                gl = int(gate * SR)
+                gl = max(0, int(gate * SR))                   # two hits at the same instant give gate 0 (never negative: that slices from the end)
                 if gl < len(seg):
                     rl = int(release * SR)
                     seg = seg[: gl + rl].copy()
                     seg[gl:] *= np.exp(-np.arange(len(seg) - gl) / max(rl / QUAD, 1))
             a, b = max(i, 0), min(n, i + len(seg))
-            y[a:b] += g * seg[a - i: b - i]
+            part = seg[a - i: b - i]
+            if b <= a or len(part) == 0:
+                continue
+            y[a:a + len(part)] += g * part
         return y
 
 
