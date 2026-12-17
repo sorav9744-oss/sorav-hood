@@ -1,5 +1,66 @@
-commit ee6283a  emoji svgs: 3751
-[daily] channel B  date 2026-12-16  count 2  history: own 13, other channel 13
+commit 18b550b  emoji svgs: 3751
+[daily] channel B  date 2026-12-17  count 2  history: own 13, other channel 13
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 969066110070963703  song 8.mp3  (attempt 1)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 39703.48it/s]
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  + pexels:8986876 by Artem Podrez: 3 window(s)
+  skip pexels:12633232: too dark
+  skip pexels:12654042: too dark
+  skip pexels:12633230: too dark
+  skip pixabay:131649: not clearly a falcon (top-1 on 0/4 frames)
+  skip pixabay:131647: not clearly a falcon (top-1 on 0/4 frames)
+  skip pixabay:2387: not clearly a falcon (top-1 on 1/4 frames)
+  skip pixabay:131646: not clearly a falcon (top-1 on 0/4 frames)
+  + pixabay:182645 by NickyPe: 3 window(s)
+  skip pexels:26630635: not clearly a raccoon (top-1 on 1/4 frames)
+  + pexels:32087341 by Chris F: 3 window(s)
+  + pexels:6821205 by Magda Ehlers: 3 window(s)
+[daily] stock footage: 12 new window(s) for 9 word(s) in 98 s
+[make] run 20261217-013538_969066110070963703  song 8.mp3  1920x1080
+  demucs htdemucs_ft: 8.mp3 ...
+  harmony: 358 beats, bar phase 1 (drum parity 1 (conf 1.68), chord-change votes {1: 47, 3: 44})
+  harmony: key F maj, chord fit 1.05, 12 distinct chords
+[make] arrangement train / clav/rhythm:eighths / syncopated/square / bed none  novelty 1.00  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=4, 2=0, 3=1, 4=0, 5=21
+macro share 0.33; reasons: {'ladder': 5, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 17, 'per-video macro share': 3}
+[make] block  0 A apple        7%  1814 MB
+[make] block  8 I ink         30%  1883 MB
+[make] block 16 Q quarter     57%  1903 MB
+[make] block 24 Y yak         75%  1921 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: C is For Crab | Learn ABCD Video With Cartoon Orb | ABC Learning for Kids ⭐
+[make] done: ABC_20261217-0152_969066110070963703.mp4  150s video in 1006s  (9.0 fps render)  peak 1923 MB  25166 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/71BKSp5t8f0  public  C is For Crab | Learn ABCD Video With Cartoon Orb | ABC Learning for Kids ⭐
+[daily] video 2: seed 1094191036734982245  song 11.mp3  (attempt 1)
+  + pexels:29653220 by Bob Houghton: 3 window(s)
+  skip pexels:40974324: too dark
+  skip pexels:38537738: too dark
+  skip pexels:1508067: not clearly a dragon (top-1 on 0/4 frames)
+  skip pixabay:3779: not clearly a dragon (top-1 on 0/4 frames)
+  skip pixabay:366430: not clearly a dragon (top-1 on 0/4 frames)
+  skip pixabay:110536: not clearly a dragon (top-1 on 0/4 frames)
+  + pixabay:110719 by rocky789: 3 window(s)
+  + pexels:7008043 by Anna Tarazevich: 3 window(s)
+  + pexels:11534028 by khanhhoangminh: 3 window(s)
+[daily] stock footage: 12 new window(s) for 10 word(s) in 94 s
+[make] run 20261217-015400_1094191036734982245  song 11.mp3  1920x1080
+[make] arrangement shuffle / marimba/arp:arp8/up / walk/pluck / bed choir  novelty 1.00  QA PASS
+rungs: 1=4, 2=0, 3=1, 4=0, 5=21
+macro share 0.49; reasons: {'ladder': 5, 'no stock for this kind of word (people / objects)': 16, 'per-video macro share': 5}
+[make] block  0 A apple       11%  2227 MB
+[make] block  8 I icicle      32%  2293 MB
+[make] block 16 Q quilt       52%  2293 MB
+[make] block 24 Y yippie      73%  2299 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: ABC Learning for Kids 🎵 | Learning Alphabet | E is For Engine, L is For Lunch
+[make] done: ABC_20261217-0204_1094191036734982245.mp4  147s video in 623s  (10.0 fps render)  peak 2299 MB  24450 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/nGi90aDsOvM  scheduled 2026-12-17T10:04:23.000Z  ABC Learning for Kids 🎵 | Learning Alphabet | E is For Engine, L is For Lunch
+[daily] finished: 2/2 ok
