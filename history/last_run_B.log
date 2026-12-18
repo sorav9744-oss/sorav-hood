@@ -1,5 +1,43 @@
-commit 8e9baac  emoji svgs: 3751
-[daily] channel B  date 2026-12-17  count 2  history: own 15, other channel 13
+commit 623a8ee  emoji svgs: 3751
+[daily] channel B  date 2026-12-18  count 2  history: own 15, other channel 13
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 1122389832774221153  song 12.mp3  (attempt 1)
+[daily] stock footage: 0 new window(s) for 7 word(s) in 0 s
+[make] run 20261218-013515_1122389832774221153  song 12.mp3  1920x1080
+[make] arrangement march / steel/rhythm:tresillo / root_quarters/round / bed strings  novelty 1.00  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=0, 2=3, 3=1, 4=0, 5=22
+macro share 0.43; reasons: {'ladder': 4, 'no stock for this kind of word (people / objects)': 19, 'per-video macro share': 3}
+[make] block  0 A apple        2%  816 MB
+[make] block  8 I internet    30%  889 MB
+[make] block 16 Q quad bike   57%  891 MB
+[make] block 24 Y yoke        83%  902 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: The ABC Alphabet Song | ABC Nursery Rhymes Video | Preschool Learning Songs ✨
+[make] done: ABC_20261218-0146_1122389832774221153.mp4  139s video in 670s  (9.1 fps render)  peak 903 MB  22931 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/UJdh79T6ub0  public  The ABC Alphabet Song | ABC Nursery Rhymes Video | Preschool Learning Songs ✨
+[daily] video 2: seed 369581911098679681  song 1.mp3  (attempt 1)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 25553.10it/s]
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  skip pexels:5449159: not clearly a vine (top-1 on 1/4 frames)
+  skip pixabay:89536: too dark
+[daily] stock footage: 0 new window(s) for 11 word(s) in 16 s
+[make] run 20261218-014645_369581911098679681  song 1.mp3  1920x1080
+[make] arrangement dembow / vibes/arp:arp8/up / whole/square / bed none  novelty 1.00  QA PASS
+rungs: 1=3, 2=0, 3=1, 4=0, 5=24
+macro share 0.39; reasons: {'ladder': 4, 'no footage in the pool': 4, 'no stock for this kind of word (people / objects)': 15, 'per-video macro share': 3, 'second occurrence of the word': 2}
+[make] block  0 A apple        8%  2195 MB
+[make] block  8 I ironing board  24%  2248 MB
+[make] block 16 Q queen       44%  2259 MB
+[make] block 24 Y yellow bus  69%  2267 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: L is For Lawnmower, S is For Shark | Preschool Learning Songs 🌟 | Learning Alphabet
+[make] done: ABC_20261218-0202_369581911098679681.mp4  176s video in 918s  (7.9 fps render)  peak 2292 MB  31819 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/BceilpHkNTw  scheduled 2026-12-18T10:02:03.000Z  L is For Lawnmower, S is For Shark | Preschool Learning Songs 🌟 | Learning Alphabet
+[daily] finished: 2/2 ok
