@@ -1,43 +1,5 @@
-commit 00b253b  emoji svgs: 3751
-[daily] channel B  date 2026-12-19  count 2  history: own 17, other channel 13
+commit 467a32e  emoji svgs: 3751
+[daily] channel B  date 2026-12-19  count 2  history: own 19, other channel 15
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 277043900689259182  song 9.mp3  (attempt 1)
-[daily] stock footage: 0 new window(s) for 11 word(s) in 1 s
-[make] run 20261219-013348_277043900689259182  song 9.mp3  1920x1080
-[make] arrangement afro / kalimba/arp:arp16/down / walk/saw / bed organ_pad  novelty 1.00  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=4, 2=1, 3=1, 4=0, 5=20
-macro share 0.43; reasons: {'ladder': 6, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 15, 'per-video macro share': 4}
-[make] block  0 A apple        9%  853 MB
-[make] block  8 I ice axe     37%  896 MB
-[make] block 16 Q quince      64%  913 MB
-[make] block 24 Y yeti        87%  938 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: G is For Gong | Preschool Learning Songs 🎶 | Master Alphabet Letters Sounds & First Words
-[make] done: ABC_20261219-0145_277043900689259182.mp4  163s video in 709s  (9.9 fps render)  peak 938 MB  23334 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/Vb19Iv9a9Lo  public  G is For Gong | Preschool Learning Songs 🎶 | Master Alphabet Letters Sounds & First Words
-[daily] video 2: seed 455072225589028546  song 14.mp3  (attempt 1)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 23220.98it/s]
-/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
-Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
-  scale = float(m.logit_scale.exp())
-  skip pixabay:44926: not clearly a ox (top-1 on 1/4 frames)
-  skip pexels:39142042: not clearly a yam (top-1 on 2/4 frames)
-[daily] stock footage: 0 new window(s) for 8 word(s) in 26 s
-[make] run 20261219-014608_455072225589028546  song 14.mp3  1920x1080
-[make] arrangement halftime / epiano/arp:arp_dotted/pinky / syncopated/fm / bed none  novelty 1.00  QA PASS
-rungs: 1=1, 2=3, 3=0, 4=0, 5=22
-macro share 0.34; reasons: {'ladder': 4, 'no footage in the pool': 2, 'no stock for this kind of word (people / objects)': 18, 'per-video macro share': 2}
-[make] block  0 A apple        5%  2184 MB
-[make] block  8 I indigo      25%  2245 MB
-[make] block 16 Q quokka      45%  2250 MB
-[make] block 24 Y yam         65%  2263 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: J is For Juggler, S is For Strawberry | ABC Learning for Kids ✨ | The ABC Alphabet Song
-[make] done: ABC_20261219-0156_455072225589028546.mp4  145s video in 624s  (9.8 fps render)  peak 2264 MB  23489 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/8plL-g-wHLQ  scheduled 2026-12-19T09:56:31.000Z  J is For Juggler, S is For Strawberry | ABC Learning for Kids ✨ | The ABC Alphabet Song
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
