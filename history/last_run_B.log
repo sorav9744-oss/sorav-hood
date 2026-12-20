@@ -1,50 +1,5 @@
-commit 7b8508f  emoji svgs: 3751
-[daily] channel B  date 2026-12-20  count 2  history: own 19, other channel 15
+commit bbea132  emoji svgs: 3751
+[daily] channel B  date 2026-12-20  count 2  history: own 21, other channel 17
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 1111773683089667493  song 13.mp3  (attempt 1)
-  skip pexels:12336965: too dark
-  skip pixabay:128011: too dark
-[daily] stock footage: 0 new window(s) for 5 word(s) in 5 s
-[make] run 20261220-012835_1111773683089667493  song 13.mp3  1920x1080
-[make] arrangement bounce / kalimba/arp:arp8/updown / root_eighths/saw / bed none  novelty 1.00  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=2, 2=0, 3=0, 4=0, 5=24
-macro share 0.45; reasons: {'ladder': 2, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 21, 'per-video macro share': 2}
-[make] block  0 A apple        2%  797 MB
-[make] block  8 I idly steam seam  35%  881 MB
-[make] block 16 Q quake       55%  900 MB
-[make] block 24 Y yell        79%  900 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: Q is For Quake, T is For Tree | ABC Learning for Kids ⭐ | Learning Alphabet
-[make] done: ABC_20261220-0140_1111773683089667493.mp4  124s video in 687s  (7.7 fps render)  peak 903 MB  22299 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/JCC-2GGg3Tg  public  Q is For Quake, T is For Tree | ABC Learning for Kids ⭐ | Learning Alphabet
-[daily] video 2: seed 767792657172225351  song 10.mp3  (attempt 1)
-  skip pexels:12336965: too dark
-  skip pixabay:128011: too dark
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9814.29it/s]
-/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
-Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
-  scale = float(m.logit_scale.exp())
-  skip pexels:36445751: not clearly a van (top-1 on 2/4 frames)
-  skip pexels:40523577: not clearly a van (top-1 on 0/4 frames)
-  skip pixabay:7272: not clearly a van (top-1 on 1/4 frames)
-  skip pixabay:218798: too dark
-  skip pixabay:171009: not clearly a van (top-1 on 0/4 frames)
-[daily] stock footage: 0 new window(s) for 9 word(s) in 59 s
-[make] run 20261220-014106_767792657172225351  song 10.mp3  1920x1080
-[make] arrangement funk / clav/arp:arp_dotted/up / root_eighths/square / bed strings  novelty 1.00  QA PASS
-rungs: 1=1, 2=2, 3=1, 4=0, 5=22
-macro share 0.37; reasons: {'ladder': 4, 'no footage in the pool': 3, 'no stock for this kind of word (people / objects)': 17, 'per-video macro share': 2}
-[make] block  0 A apple        4%  2195 MB
-[make] block  8 I ice cream truck  29%  2270 MB
-[make] block 16 Q quail       54%  2275 MB
-[make] block 24 Y yard        83%  2288 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: R is For Roof, S is For Star | Learn ABCD Video With Cartoon Van | The ABC Alphabet Song
-[make] done: ABC_20261220-0154_767792657172225351.mp4  149s video in 778s  (7.9 fps render)  peak 2288 MB  24707 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/KbjWJZxaTMM  scheduled 2026-12-20T09:54:04.000Z  R is For Roof, S is For Star | Learn ABCD Video With Cartoon Van | The ABC Alphabet Song
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
