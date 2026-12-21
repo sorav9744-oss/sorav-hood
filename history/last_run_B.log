@@ -1,5 +1,51 @@
-commit bbea132  emoji svgs: 3751
-[daily] channel B  date 2026-12-20  count 2  history: own 21, other channel 17
+commit 7ec79c4  emoji svgs: 3751
+[daily] channel B  date 2026-12-21  count 2  history: own 21, other channel 17
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 72935696086768993  song 2.mp3  (attempt 1)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 50472.67it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  + pexels:32197869 by James Cover: 3 window(s)
+  skip pexels:9001853: not clearly a radish (top-1 on 0/4 frames)
+  + pexels:37538822 by TYPHOON BRO: 3 window(s)
+[daily] stock footage: 6 new window(s) for 4 word(s) in 37 s
+[make] run 20261221-015859_72935696086768993  song 2.mp3  1920x1080
+  demucs htdemucs_ft: 2.mp3 ...
+  harmony: 350 beats, bar phase 0 (drum parity 0 (conf 0.94), chord-change votes {0: 41, 2: 6})
+  harmony: key G maj, chord fit 0.97, 8 distinct chords
+[make] arrangement four_floor / organ/arp:arp16/down / root_fifth/sub / bed organ_pad  novelty 0.95  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=1, 2=0, 3=1, 4=0, 5=24
+macro share 0.40; reasons: {'ladder': 2, 'no stock for this kind of word (people / objects)': 22, 'per-video macro share': 2}
+[make] block  0 A apple        6%  1807 MB
+[make] block  8 I inkwell     29%  1869 MB
+[make] block 16 Q quad bike   52%  1895 MB
+[make] block 24 Y yellow flower  79%  1898 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: F is For Flute | Master Alphabet Letters Sounds & First Words | ABC Nursery Rhymes Video
+[make] done: ABC_20261221-0212_72935696086768993.mp4  152s video in 809s  (12.8 fps render)  peak 1906 MB  23410 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/h2Hq6wqLMWQ  public  F is For Flute | Master Alphabet Letters Sounds & First Words | ABC Nursery Rhymes Video
+[daily] video 2: seed 522842425270833583  song 7.mp3  (attempt 1)
+  skip pexels:33782519: not clearly a zoo (top-1 on 0/4 frames)
+  skip pixabay:114303: not clearly a zoo (top-1 on 1/4 frames)
+  skip pixabay:5272: not clearly a zoo (top-1 on 0/4 frames)
+  skip pixabay:111289: not clearly a zoo (top-1 on 0/4 frames)
+[daily] stock footage: 0 new window(s) for 7 word(s) in 36 s
+[make] run 20261221-021307_522842425270833583  song 7.mp3  1920x1080
+[make] arrangement bossa / vibes/arp:arp_dotted/up / follow_kick/fm / bed warm_pad  novelty 0.98  QA PASS
+rungs: 1=2, 2=1, 3=1, 4=0, 5=22
+macro share 0.41; reasons: {'ladder': 4, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 19, 'per-video macro share': 2}
+[make] block  0 A apple        5%  2218 MB
+[make] block  8 I ink         30%  2252 MB
+[make] block 16 Q quarterback  57%  2276 MB
+[make] block 24 Y yarn        79%  2284 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: ABC Learning for Kids 🌈 | K is For Kitten, O is For Opossum | Learning Alphabet
+[make] done: ABC_20261221-0220_522842425270833583.mp4  133s video in 472s  (12.1 fps render)  peak 2284 MB  25306 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/xrLykvwxHY0  scheduled 2026-12-21T10:20:59.000Z  ABC Learning for Kids 🌈 | K is For Kitten, O is For Opossum | Learning Alphabet
+[daily] finished: 2/2 ok
