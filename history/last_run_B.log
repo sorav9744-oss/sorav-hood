@@ -1,5 +1,36 @@
-commit 61dbd04  emoji svgs: 3751
-[daily] channel B  date 2026-12-22  count 2  history: own 25, other channel 17
+commit 7eca420  emoji svgs: 3751
+[daily] channel B  date 2026-12-23  count 2  history: own 25, other channel 17
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 463225751346722046  song 12.mp3  (attempt 1)
+[daily] stock footage: 0 new window(s) for 7 word(s) in 0 s
+[make] run 20261223-062745_463225751346722046  song 12.mp3  1920x1080
+[make] arrangement train / marimba/arp:arp8/up / octave_bounce/pluck / bed warm_pad  novelty 1.00  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=1, 2=3, 3=0, 4=0, 5=22
+macro share 0.42; reasons: {'ladder': 4, 'no stock for this kind of word (people / objects)': 19, 'per-video macro share': 3}
+[make] block  0 A apple        2%  782 MB
+[make] block  8 I internet    30%  879 MB
+[make] block 16 Q quad bike   57%  894 MB
+[make] block 24 Y yoke        83%  902 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: The ABC Alphabet Song | Learning Alphabet | C is For Cow, K is For Key
+[make] done: ABC_20261223-0640_463225751346722046.mp4  139s video in 776s  (7.5 fps render)  peak 902 MB  22349 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/sfQmOPalqBI  public  The ABC Alphabet Song | Learning Alphabet | C is For Cow, K is For Key
+[daily] video 2: seed 730961142363613997  song 9.mp3  (attempt 1)
+[daily] stock footage: 0 new window(s) for 11 word(s) in 0 s
+[make] run 20261223-064045_730961142363613997  song 9.mp3  1920x1080
+[make] arrangement clapalong / harp/arp:arp8/alberti / root_quarters/square / bed choir  novelty 0.97  QA PASS
+rungs: 1=0, 2=5, 3=1, 4=0, 5=20
+macro share 0.39; reasons: {'ladder': 6, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 15, 'per-video macro share': 4}
+[make] block  0 A apple        9%  1166 MB
+[make] block  8 I ice axe     37%  1208 MB
+[make] block 16 Q quince      64%  1214 MB
+[make] block 24 Y yeti        87%  1242 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: C is For Comb, K is For Kitchen | Preschool Learning Songs 🌟 | ABC Learning for Kids ✨
+[make] done: ABC_20261223-0655_730961142363613997.mp4  163s video in 892s  (7.5 fps render)  peak 1242 MB  23157 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/Is6JquvoqQg  scheduled 2026-12-23T14:55:37.000Z  C is For Comb, K is For Kitchen | Preschool Learning Songs 🌟 | ABC Learning for Kids ✨
+[daily] finished: 2/2 ok
