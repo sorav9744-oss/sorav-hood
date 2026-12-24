@@ -1,5 +1,46 @@
-commit 32fd239  emoji svgs: 3751
-[daily] channel B  date 2026-12-23  count 2  history: own 27, other channel 17
+commit a2d3981  emoji svgs: 3751
+[daily] channel B  date 2026-12-24  count 2  history: own 27, other channel 19
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 487561219652655469  song WhatsApp Audio 2026-11-25 at 1.50.30 PM (2).mp3  (attempt 1)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 40038.69it/s]
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  skip pixabay:6301: not clearly a unicorn (top-1 on 0/4 frames)
+[daily] stock footage: 0 new window(s) for 22 word(s) in 13 s
+[make] run 20261224-063810_487561219652655469  song WhatsApp Audio 2026-11-25 at 1.50.30 PM (2).mp3  1920x1080
+[make] arrangement halftime / uke/rhythm:eighths / octave_bounce/square / bed organ_pad  novelty 1.00  QA FAIL vocal_clarity
+[make] arrangement pop / clav/arp:arp_dotted/updown / follow_kick/square / bed organ_pad  novelty 1.00  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=6, 2=4, 3=1, 4=0, 5=41
+macro share 0.46; reasons: {'ladder': 11, 'no footage in the pool': 2, 'no stock for this kind of word (people / objects)': 4, 'per-video macro share': 9, 'second occurrence of the word': 26}
+[make] block  0 A apple        3%  1774 MB
+[make] block  8 I igloo       15%  1874 MB
+[make] block 16 Q quilt       26%  1892 MB
+[make] block 24 Y yak         37%  1908 MB
+[make] block 32 G guitar      62%  1913 MB
+[make] block 40 O octopus     73%  1933 MB
+[make] block 48 W waterfall   84%  1939 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: A is For Apple, N is For Nose | Learn ABCD Video With Cartoon Quilt | Learning Alphabet
+[make] done: ABC_20261224-0701_487561219652655469.mp4  303s video in 1417s  (10.9 fps render)  peak 1940 MB  63373 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/YrGoy1s7lzI  public  A is For Apple, N is For Nose | Learn ABCD Video With Cartoon Quilt | Learning Alphabet
+[daily] video 2: seed 1079422765727366631  song 11.mp3  (attempt 1)
+[daily] stock footage: 0 new window(s) for 10 word(s) in 0 s
+[make] run 20261224-070158_1079422765727366631  song 11.mp3  1920x1080
+[make] arrangement clapalong / vibes/rhythm:quarters / syncopated/square / bed strings  novelty 0.96  QA PASS
+rungs: 1=1, 2=5, 3=1, 4=0, 5=19
+macro share 0.33; reasons: {'ladder': 7, 'no stock for this kind of word (people / objects)': 16, 'per-video macro share': 3}
+[make] block  0 A apple       11%  2213 MB
+[make] block  8 I icicle      32%  2295 MB
+[make] block 16 Q quilt       52%  2295 MB
+[make] block 24 Y yippie      74%  2295 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: B is For Bubble, W is For Wool | Learning Alphabet | The ABC Alphabet Song
+[make] done: ABC_20261224-0711_1079422765727366631.mp4  147s video in 575s  (11.2 fps render)  peak 2295 MB  24876 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/IIZg-9eM5Bs  scheduled 2026-12-24T15:11:33.000Z  B is For Bubble, W is For Wool | Learning Alphabet | The ABC Alphabet Song
+[daily] finished: 2/2 ok
