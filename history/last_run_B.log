@@ -1,36 +1,5 @@
-commit 6002bb4  emoji svgs: 3751
-[daily] channel B  date 2026-12-27  count 2  history: own 33, other channel 23
+commit 37d7ab5  emoji svgs: 3751
+[daily] channel B  date 2026-12-27  count 2  history: own 35, other channel 23
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 469924007018909549  song 2.mp3  (attempt 1)
-[daily] stock footage: 0 new window(s) for 4 word(s) in 0 s
-[make] run 20261227-062232_469924007018909549  song 2.mp3  1920x1080
-[make] arrangement funk / uke/rhythm:strum / walk/pluck / bed warm_pad  novelty 0.95  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=1, 2=0, 3=1, 4=0, 5=24
-macro share 0.38; reasons: {'ladder': 2, 'no stock for this kind of word (people / objects)': 22, 'per-video macro share': 2}
-[make] block  0 A apple        6%  816 MB
-[make] block  8 I inkwell     29%  871 MB
-[make] block 16 Q quad bike   51%  889 MB
-[make] block 24 Y yellow flower  79%  903 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: C is For Coin, N is For Nest | Learn ABCD Song For Toddlers | ABC Learning for Kids 🎨
-[make] done: ABC_20261227-0636_469924007018909549.mp4  152s video in 847s  (7.6 fps render)  peak 903 MB  23713 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/bKEo6ShvBZw  public  C is For Coin, N is For Nest | Learn ABCD Song For Toddlers | ABC Learning for Kids 🎨
-[daily] video 2: seed 238263896272979141  song 12.mp3  (attempt 1)
-[daily] stock footage: 0 new window(s) for 7 word(s) in 0 s
-[make] run 20261227-063641_238263896272979141  song 12.mp3  1920x1080
-[make] arrangement shuffle / harp/rhythm:half / root_eighths/pluck / bed organ_pad  novelty 0.95  QA PASS
-rungs: 1=1, 2=1, 3=2, 4=0, 5=22
-macro share 0.46; reasons: {'ladder': 4, 'no stock for this kind of word (people / objects)': 19, 'per-video macro share': 3}
-[make] block  0 A apple        2%  1147 MB
-[make] block  8 I internet    30%  1212 MB
-[make] block 16 Q quad bike   57%  1233 MB
-[make] block 24 Y yoke        83%  1234 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: F is For Fridge, N is For Newspaper | Preschool Learning Songs 🌟 | ABC Learning for Kids 🎵
-[make] done: ABC_20261227-0649_238263896272979141.mp4  139s video in 753s  (7.6 fps render)  peak 1234 MB  23030 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/Bba8tTskzMo  scheduled 2026-12-27T14:49:15.000Z  F is For Fridge, N is For Newspaper | Preschool Learning Songs 🌟 | ABC Learning for Kids 🎵
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
