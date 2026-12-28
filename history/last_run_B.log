@@ -1,5 +1,45 @@
-commit 37d7ab5  emoji svgs: 3751
-[daily] channel B  date 2026-12-27  count 2  history: own 35, other channel 23
+commit 1ecab95  emoji svgs: 3751
+[daily] channel B  date 2026-12-28  count 2  history: own 35, other channel 23
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 129086405291418919  song 9.mp3  (attempt 1)
+[daily] stock footage: 0 new window(s) for 11 word(s) in 1 s
+[make] run 20261228-071721_129086405291418919  song 9.mp3  1920x1080
+[make] arrangement shuffle / marimba/arp:arp_dotted/updown / syncopated/fm / bed strings  novelty 0.90  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=0, 2=5, 3=1, 4=0, 5=20
+macro share 0.43; reasons: {'ladder': 6, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 15, 'per-video macro share': 4}
+[make] block  0 A apple        9%  846 MB
+[make] block  8 I ice axe     37%  897 MB
+[make] block 16 Q quince      64%  900 MB
+[make] block 24 Y yeti        87%  934 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: A is For Apple, Y is For Yeti | Learning Alphabet | ABC Nursery Rhymes Video
+[make] done: ABC_20261228-0732_129086405291418919.mp4  163s video in 913s  (7.5 fps render)  peak 934 MB  23483 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/s6IQFJt8Z_k  public  A is For Apple, Y is For Yeti | Learning Alphabet | ABC Nursery Rhymes Video
+[daily] video 2: seed 275363031418587466  song WhatsApp Audio 2026-11-25 at 1.50.30 PM (2).mp3  (attempt 1)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 25081.63it/s]
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  skip pixabay:6301: not clearly a unicorn (top-1 on 0/4 frames)
+[daily] stock footage: 0 new window(s) for 22 word(s) in 17 s
+[make] run 20261228-073255_275363031418587466  song WhatsApp Audio 2026-11-25 at 1.50.30 PM (2).mp3  1920x1080
+[make] arrangement march / kalimba/arp:arp8/alberti / root_eighths/round / bed choir  novelty 0.97  QA PASS
+rungs: 1=7, 2=3, 3=4, 4=0, 5=38
+macro share 0.30; reasons: {'ladder': 14, 'no footage in the pool': 2, 'no stock for this kind of word (people / objects)': 4, 'per-video macro share': 6, 'second occurrence of the word': 26}
+[make] block  0 A apple        3%  2030 MB
+[make] block  8 I igloo       15%  2124 MB
+[make] block 16 Q quilt       26%  2151 MB
+[make] block 24 Y yak         37%  2155 MB
+[make] block 32 G guitar      62%  2159 MB
+[make] block 40 O octopus     73%  2172 MB
+[make] block 48 W waterfall   84%  2177 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: I is For Igloo, P is For Parrot | Learning Alphabet | The ABC Alphabet Song
+[make] done: ABC_20261228-0759_275363031418587466.mp4  303s video in 1598s  (7.8 fps render)  peak 2178 MB  62276 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/BdAP5E16H0k  scheduled 2026-12-28T15:59:33.000Z  I is For Igloo, P is For Parrot | Learning Alphabet | The ABC Alphabet Song
+[daily] finished: 2/2 ok
