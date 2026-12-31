@@ -1,5 +1,45 @@
-commit ad25c88  emoji svgs: 3751
-[daily] channel B  date 2026-12-30  count 2  history: own 41, other channel 29
+commit ed5b59a  emoji svgs: 3751
+[daily] channel B  date 2026-12-31  count 2  history: own 41, other channel 29
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 167864512997768875  song 11.mp3  (attempt 1)
+[daily] stock footage: 0 new window(s) for 10 word(s) in 0 s
+[make] run 20261231-070818_167864512997768875  song 11.mp3  1920x1080
+[make] arrangement train / uke/arp:arp8/pinky / follow_kick/square / bed strings  novelty 0.90  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=1, 2=2, 3=2, 4=0, 5=21
+macro share 0.47; reasons: {'ladder': 5, 'no stock for this kind of word (people / objects)': 16, 'per-video macro share': 5}
+[make] block  0 A apple       11%  852 MB
+[make] block  8 I icicle      32%  931 MB
+[make] block 16 Q quilt       52%  933 MB
+[make] block 24 Y yippie      74%  941 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: The ABC Alphabet Song | G is For Gorilla, R is For Rocket | Learning Alphabet
+[make] done: ABC_20261231-0716_167864512997768875.mp4  147s video in 521s  (13.0 fps render)  peak 941 MB  24798 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/xTccCvEeQLA  public  The ABC Alphabet Song | G is For Gorilla, R is For Rocket | Learning Alphabet
+[daily] video 2: seed 250413007489342997  song 1.mp3  (attempt 1)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 40179.39it/s]
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  skip pexels:5449159: not clearly a vine (top-1 on 1/4 frames)
+  skip pixabay:126678: not clearly a vine (top-1 on 0/4 frames)
+  skip pixabay:89536: too dark
+  skip pixabay:62078: not clearly a vine (top-1 on 0/4 frames)
+[daily] stock footage: 0 new window(s) for 11 word(s) in 32 s
+[make] run 20261231-071736_250413007489342997  song 1.mp3  1920x1080
+[make] arrangement shuffle / steel/arp:arp_dotted/updown / octave_bounce/round / bed strings  novelty 0.94  QA PASS
+rungs: 1=1, 2=3, 3=1, 4=0, 5=23
+macro share 0.35; reasons: {'ladder': 5, 'no footage in the pool': 4, 'no stock for this kind of word (people / objects)': 15, 'per-video macro share': 2, 'second occurrence of the word': 2}
+[make] block  0 A apple        8%  2215 MB
+[make] block  8 I ironing board  24%  2261 MB
+[make] block 16 Q queen       44%  2283 MB
+[make] block 24 Y yellow bus  69%  2284 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: B is For Bottle | Learning Alphabet | Learn ABCD Video With Cartoon Shark
+[make] done: ABC_20261231-0727_250413007489342997.mp4  176s video in 614s  (12.3 fps render)  peak 2297 MB  25741 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/lw5662okO-c  scheduled 2026-12-31T15:27:50.000Z  B is For Bottle | Learning Alphabet | Learn ABCD Video With Cartoon Shark
+[daily] finished: 2/2 ok
