@@ -1,48 +1,5 @@
-commit ea38df3  emoji svgs: 3751
-[daily] channel B  date 2027-01-01  count 2  history: own 43, other channel 29
+commit a688f51  emoji svgs: 3751
+[daily] channel B  date 2027-01-01  count 2  history: own 45, other channel 29
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 90531883100250312  song 10.mp3  (attempt 1)
-  skip pexels:12336965: too dark
-  skip pixabay:128011: too dark
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 42667.75it/s]
-/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
-Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
-  scale = float(m.logit_scale.exp())
-  skip pexels:36445751: not clearly a van (top-1 on 2/4 frames)
-  skip pexels:40523577: not clearly a van (top-1 on 0/4 frames)
-  skip pixabay:218798: too dark
-  skip pixabay:7272: not clearly a van (top-1 on 1/4 frames)
-  skip pixabay:171009: not clearly a van (top-1 on 0/4 frames)
-[daily] stock footage: 0 new window(s) for 9 word(s) in 39 s
-[make] run 20270101-073221_90531883100250312  song 10.mp3  1920x1080
-[make] arrangement dembow / vibes/rhythm:half / root_fifth/fm / bed organ_pad  novelty 0.91  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=0, 2=1, 3=3, 4=0, 5=22
-macro share 0.41; reasons: {'ladder': 4, 'no footage in the pool': 3, 'no stock for this kind of word (people / objects)': 17, 'per-video macro share': 2}
-[make] block  0 A apple        4%  1887 MB
-[make] block  8 I ice cream truck  29%  1982 MB
-[make] block 16 Q quail       54%  1963 MB
-[make] block 24 Y yard        83%  1976 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: R is For Roof | Master Alphabet Letters Sounds & First Words | ABC Learning for Kids 🎶
-[make] done: ABC_20270101-0741_90531883100250312.mp4  149s video in 523s  (12.2 fps render)  peak 1982 MB  24575 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/plTcDFKA_ts  public  R is For Roof | Master Alphabet Letters Sounds & First Words | ABC Learning for Kids 🎶
-[daily] video 2: seed 14399927886129200  song 9.mp3  (attempt 1)
-[daily] stock footage: 0 new window(s) for 11 word(s) in 0 s
-[make] run 20270101-074107_14399927886129200  song 9.mp3  1920x1080
-[make] arrangement funk / epiano/arp:arp16/up / whole/saw / bed none  novelty 0.90  QA PASS
-rungs: 1=0, 2=3, 3=3, 4=0, 5=20
-macro share 0.36; reasons: {'ladder': 6, 'no footage in the pool': 1, 'no stock for this kind of word (people / objects)': 15, 'per-video macro share': 4}
-[make] block  0 A apple        9%  2240 MB
-[make] block  8 I ice axe     37%  2286 MB
-[make] block 16 Q quince      64%  2289 MB
-[make] block 24 Y yeti        87%  2309 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: B is For Brush, E is For Eagle | Preschool Learning Songs ⭐ | ABC Nursery Rhymes Video
-[make] done: ABC_20270101-0750_14399927886129200.mp4  163s video in 582s  (11.6 fps render)  peak 2309 MB  23226 params
-[upload] thumbnail not set (forbidden); YouTube picks one
-[daily] uploaded: https://youtu.be/qRbhZhKeQaA  scheduled 2027-01-01T15:50:49.000Z  B is For Brush, E is For Eagle | Preschool Learning Songs ⭐ | ABC Nursery Rhymes Video
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
