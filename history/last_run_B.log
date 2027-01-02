@@ -1,5 +1,44 @@
-commit a688f51  emoji svgs: 3751
-[daily] channel B  date 2027-01-01  count 2  history: own 45, other channel 29
+commit 4a7d778  emoji svgs: 3751
+[daily] channel B  date 2027-01-02  count 2  history: own 45, other channel 31
 [daily] uploading to: Sourav jyoshi hood
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 754962935052493035  song 15.mp3  (attempt 1)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 23577.15it/s]
+/home/runner/work/sorav-hood/sorav-hood/engine/footage/clipcheck.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scale = float(m.logit_scale.exp())
+  skip pixabay:6640: not clearly a walrus (top-1 on 2/4 frames)
+[daily] stock footage: 0 new window(s) for 8 word(s) in 15 s
+[make] run 20270102-065939_754962935052493035  song 15.mp3  1920x1080
+[make] arrangement four_floor / harp/arp:arp_dotted/pinky / syncopated/pluck / bed strings  novelty 0.93  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=0, 2=3, 3=0, 4=0, 5=23
+macro share 0.46; reasons: {'ladder': 3, 'no footage in the pool': 2, 'no stock for this kind of word (people / objects)': 18, 'per-video macro share': 3}
+[make] block  0 A apple        2%  1769 MB
+[make] block  8 I iron        26%  1833 MB
+[make] block 16 Q quiver      50%  1852 MB
+[make] block 24 Y yeah        74%  1867 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: A is For Apple, Q is For Quiver | Learning Alphabet | Preschool Learning Songs 🌈
+[make] done: ABC_20270102-0710_754962935052493035.mp4  107s video in 642s  (7.1 fps render)  peak 1868 MB  23913 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/QmH52etVx6o  public  A is For Apple, Q is For Quiver | Learning Alphabet | Preschool Learning Songs 🌈
+[daily] video 2: seed 825070826379016461  song 14.mp3  (attempt 1)
+  skip pixabay:44926: not clearly a ox (top-1 on 1/4 frames)
+  skip pexels:39142042: not clearly a yam (top-1 on 2/4 frames)
+[daily] stock footage: 0 new window(s) for 8 word(s) in 25 s
+[make] run 20270102-071050_825070826379016461  song 14.mp3  1920x1080
+[make] arrangement four_floor / clav/rhythm:charleston / whole/pluck / bed strings  novelty 0.93  QA PASS
+rungs: 1=0, 2=2, 3=2, 4=0, 5=22
+macro share 0.38; reasons: {'ladder': 4, 'no footage in the pool': 2, 'no stock for this kind of word (people / objects)': 18, 'per-video macro share': 2}
+[make] block  0 A apple        5%  2179 MB
+[make] block  8 I indigo      25%  2232 MB
+[make] block 16 Q quokka      45%  2234 MB
+[make] block 24 Y yam         65%  2249 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: F is For Funnel, J is For Juggler | ABC Nursery Rhymes Video | ABC Learning for Kids 🎵
+[make] done: ABC_20270102-0723_825070826379016461.mp4  145s video in 766s  (7.8 fps render)  peak 2249 MB  23018 params
+[upload] thumbnail not set (forbidden); YouTube picks one
+[daily] uploaded: https://youtu.be/Bk73gygmgUE  scheduled 2027-01-02T15:23:36.000Z  F is For Funnel, J is For Juggler | ABC Nursery Rhymes Video | ABC Learning for Kids 🎵
+[daily] finished: 2/2 ok
